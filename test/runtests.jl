@@ -284,8 +284,10 @@ fock2(name, S, L, H) = SLH(name, TWOMODES, ports(length(L), "in"), ports(length(
         # A short name selects only its own quadratures, not names that extend it by more words
         subs2 = [OpticalMode(""), MechanicalMode("mirror")]
         (a2,), (b2,) = operators(subs2, ""), operators(subs2, "mirror")
-        arm = SLH("arm", subs2, ["in", "inaux"], ["out", "outaux"],
-                  [1 0; 0 1], [sqrt(0.3) * a2, sqrt(0.5) * b2], 0.2 * (a2' * b2 + b2' * a2))
+        arm = SLH(
+            "arm", subs2, ["in", "inaux"], ["out", "outaux"],
+            [1 0; 0 1], [sqrt(0.3) * a2, sqrt(0.5) * b2], 0.2 * (a2' * b2 + b2' * a2)
+        )
         Tarm = transfer_function(QuantumStateSpace(concatenate("net", arm)), ω)
         @test size(Tarm["arm_out", "arm_in"]) == (2, 2, 2)
         @test size(Tarm[:arm, "arm_inaux_x"]) == (2, 1, 2)
@@ -367,14 +369,14 @@ fock2(name, S, L, H) = SLH(name, TWOMODES, ports(length(L), "in"), ports(length(
         # A non-Hermitian H builds every row from i[H, ⋅]: H = ω a†² gives ȧ = -2iω a† and ȧ† = 0
         sys = fock("nh", [1], [sqrt(κ) * a], ω * a' * a')
         ladder = substitute(QuantumStateSpace(sys, AnnihilationCreationBasis()), vals)
-        @test ladder.A ≈ [-κ0/2 -2im * ω0; 0 -κ0/2]
+        @test ladder.A ≈ [-κ0 / 2 -2im * ω0; 0 -κ0 / 2]
         @test substitute(QuantumStateSpace(QuantumStateSpace(sys, AnnihilationCreationBasis()), QuadratureBasis()), vals).A ≈ substitute(QuantumStateSpace(sys), vals).A
 
         # A free mass written in ladder operators: H = p²/2m has a†a, a†², a² and constant
         # terms, which must combine to ẋ = p/m, ṗ = 0 (it came out as a spring before C1)
         p = 1im * (a' - a) / sqrt(2)
         sys = fock("mass", [1], [sqrt(κ) * a], p * p / (2m))
-        @test substitute(QuantumStateSpace(sys), vals).A ≈ [-κ0/2 1/m0; 0 -κ0/2]
+        @test substitute(QuantumStateSpace(sys), vals).A ≈ [-κ0 / 2 1 / m0; 0 -κ0 / 2]
 
         # L = √κ a + √κ a couples with strength 2√κ
         sys = fock("r5", [1], [sqrt(κ) * a + sqrt(κ) * a], ω * a' * a)
@@ -418,10 +420,10 @@ fock2(name, S, L, H) = SLH(name, TWOMODES, ports(length(L), "in"), ports(length(
         @test eltype(quad) == Float64
         gr, gi = real(g0), imag(g0)
         @test quad ≈ [
-            -κ0/2 0 gi gr;
-            0 -κ0/2 -gr gi;
-            -gi gr -κ0/2 0;
-            -gr -gi 0 -κ0/2
+            -κ0 / 2 0 gi gr;
+            0 -κ0 / 2 -gr gi;
+            -gi gr -κ0 / 2 0;
+            -gr -gi 0 -κ0 / 2
         ]
     end
 
@@ -535,8 +537,10 @@ fock2(name, S, L, H) = SLH(name, TWOMODES, ports(length(L), "in"), ports(length(
         d, = operators([OpticalMode("")], "")
         scatter = concatenate("top", fock("scatter", [0.6 0.8im; 0.8im 0.6], [sqrt(κ) * d, sqrt(Δ) * d'], ϵ * d' * d))
         for basis in (QuadratureBasis(), AnnihilationCreationBasis())
-            @test same(QuantumStateSpace(feedbackreduce(scatter, "scatter_out1" => "scatter_in2"), basis),
-                feedbackreduce(QuantumStateSpace(scatter, basis), "scatter_out1" => "scatter_in2"))
+            @test same(
+                QuantumStateSpace(feedbackreduce(scatter, "scatter_out1" => "scatter_in2"), basis),
+                feedbackreduce(QuantumStateSpace(scatter, basis), "scatter_out1" => "scatter_in2")
+            )
         end
 
         # The same errors as for SLH systems

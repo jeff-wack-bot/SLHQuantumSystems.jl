@@ -18,8 +18,7 @@ fock2(name, S, L, H) = SLH(name, TWOMODES, ports(length(L), "in"), ports(length(
 
     @testset "Aqua" begin
         # Ambiguities are skipped, since most reported ones are between methods of our dependencies.
-        # Base.conj(::Complex{Num}) is deliberate piracy (see abcd.jl); remove it from treat_as_own along with that method.
-        Aqua.test_all(SLHQuantumSystems; ambiguities = false, piracies = (treat_as_own = [conj],))
+        Aqua.test_all(SLHQuantumSystems; ambiguities = false)
     end
 
     @testset "SLH constructor" begin
@@ -254,6 +253,14 @@ fock2(name, S, L, H) = SLH(name, TWOMODES, ports(length(L), "in"), ports(length(
         @test string.(operators(ifo)) == ["arm_cavity_a", "arm_mirror_x", "arm_mirror_p"]
         @test issubset(Set(operators(ifo)), Set(SLHQuantumSystems.qops(ifo.H)))
         @test string.(parameters(ifo)) == ["arm_cavity_L", "arm_g", "arm_mirror_m", "arm_κ"]
+
+        # A nonlinear system with an atom composes like any other
+        jcsubs = [OpticalMode("cavity"), GenericSubspace("atom", NLevelSpace, 2)]
+        (c,), s = operators(jcsubs, "cavity"), operators(jcsubs, "atom")
+        jc = SLH("jc", jcsubs, ["in"], ["out"], [1], [sqrt(κ) * c], g * (c' * s[1, 2] + c * s[2, 1]))
+        net = feedbackreduce(concatenate("net", cavity("F"), jc), "F_out" => "jc_in")
+        @test string.(operators(net, "jc_atom")) == ["jc_atom_σ₁₁" "jc_atom_σ₁₂"; "jc_atom_σ₂₁" "jc_atom_σ₂₂"]
+        @test issubset(Set(operator_name.(SLHQuantumSystems.qops(net.H))), Set(operator_name.(operators(net))))
         mm, = parameters(ifo, "arm_mirror")
         @test any(v -> isequal(v, mm), Symbolics.get_variables(ifo.H))
         @test subspace(ifo, "arm_mirror") isa MechanicalMode{PhaseSpace}

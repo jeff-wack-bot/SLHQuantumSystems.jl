@@ -1,7 +1,7 @@
 module SLHQuantumSystems
 
 using SecondQuantizedAlgebra
-using SecondQuantizedAlgebra: is_destroy, is_create, is_position, is_momentum
+using SecondQuantizedAlgebra: is_destroy, is_create, is_position, is_momentum, is_transition
 using LinearAlgebra
 using Symbolics
 import Symbolics.substitute #defined for QuantumStateSpace in abcd.jl

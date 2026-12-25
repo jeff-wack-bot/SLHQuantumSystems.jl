@@ -1,0 +1,128 @@
+┌ Warning: Assignment to `ana` in soft scope is ambiguous because a global variable by the same name exists: `ana` will be treated as a new local. Disambiguate by using `local ana` to suppress this warning or `global ana` to assign to the existing global variable.
+└ @ papers/mcculler_2021/model.jl:279
+
+======== 1. Squeezer: squeezing_cavity convention against the threshold (Eq. 3) ========
+  [QuantumStateSpace(squeezing_cavity): 7.6 s]
+H = (-0.5ϵ)im * a * a + (0.5ϵ)im * a' * a'
+A = Complex{Num}[-(1//2)*κ + ϵ 0.0; 0.0 -(1//2)*κ - ϵ]
+  y=0.3000  e^{2r}: SLHQS 3.448980  Eq.3 3.448980 | e^{-2r}: SLHQS 0.289941  Eq.3 0.289941
+  y=0.6000  e^{2r}: SLHQS 16.000000  Eq.3 16.000000 | e^{-2r}: SLHQS 0.062500  Eq.3 0.062500
+  y=0.5068  e^{2r}: SLHQS 9.332543  Eq.3 9.332543 | e^{-2r}: SLHQS 0.107152  Eq.3 0.107152
+  y=0.4628  e^{2r}: SLHQS 7.413102  Eq.3 7.413102 | e^{-2r}: SLHQS 0.134896  Eq.3 0.134896
+
+======== 2. Interferometer SLH and state space ========
+H = (-g)im * arm_a * src_a' - Gx * arm_a * tm_x + gim * arm_a' * src_a - Gx * arm_a' * tm_x + Δs * src_a' * src_a + 1//2 * tm_p * tm_p
+L = SecondQuantizedAlgebra.QAdd[sqrt(κs) * src_a, sqrt(κla) * arm_a, sqrt(κls) * src_a]
+S = [1 0 0; 0 1 0; 0 0 1]
+  [QuantumStateSpace(ifo): 6.9 s]
+states [:arm_x, :arm_p, :src_x, :src_p, :tm_x, :tm_p]; inputs ["srm_x", "srm_p", "larm_x", "larm_p", "lsrc_x", "lsrc_p"]
+A =
+6×6 Matrix{Number}:
+     (-1//2)*κla          0.0                   g                 0.0              0.0  0.0
+             0.0  (-1//2)*κla                 0.0                   g  (2Gx) / sqrt(2)  0.0
+              -g          0.0  (-1//2)*(κls + κs)                  Δs              0.0  0.0
+             0.0           -g                 -Δs  (-1//2)*(κls + κs)              0.0  0.0
+             0.0          0.0                 0.0                 0.0              0.0  1.0
+ (2Gx) / sqrt(2)          0.0                 0.0                 0.0              0.0  0.0
+
+B =
+6×6 Matrix{Number}:
+       0.0        0.0  -sqrt(κla)         0.0         0.0         0.0
+       0.0        0.0         0.0  -sqrt(κla)         0.0         0.0
+ -sqrt(κs)        0.0         0.0         0.0  -sqrt(κls)         0.0
+       0.0  -sqrt(κs)         0.0         0.0         0.0  -sqrt(κls)
+       0.0        0.0         0.0         0.0         0.0         0.0
+       0.0        0.0         0.0         0.0         0.0         0.0
+
+C =
+6×6 Matrix{Number}:
+       0.0        0.0   sqrt(κs)          0  0.0  0.0
+       0.0        0.0          0   sqrt(κs)  0.0  0.0
+ sqrt(κla)          0        0.0        0.0  0.0  0.0
+         0  sqrt(κla)        0.0        0.0  0.0  0.0
+       0.0        0.0  sqrt(κls)          0  0.0  0.0
+       0.0        0.0          0  sqrt(κls)  0.0  0.0
+
+D =
+6×6 Matrix{Complex{Num}}:
+ 1.0  0.0  0.0  0.0  0.0  0.0
+ 0.0  1.0  0.0  0.0  0.0  0.0
+ 0.0  0.0  1.0  0.0  0.0  0.0
+ 0.0  0.0  0.0  1.0  0.0  0.0
+ 0.0  0.0  0.0  0.0  1.0  0.0
+ 0.0  0.0  0.0  0.0  0.0  1.0
+
+  [QuantumStateSpace(inj loss + ifo + readout loss): 5.1 s]
+  [concatenate + feedbackreduce (squeezer chain): 1.8 s]
+full chain: inputs ["sqz_in", "inj_in2", "ifo_larm", "ifo_lsrc", "ro_in2"]
+  outputs ["inj_out2", "ifo_larm", "ifo_lsrc", "ro_out1", "ro_out2"]
+  L[readout] = (cos(ps_φ)*sqrt(ro_η)*sqrt(sqz_κ)*sqrt(inj_η) + (sin(ps_φ)*sqrt(ro_η)*sqrt(sqz_κ)*sqrt(inj_η))im) * sqz_a + sqrt(ro_η)*sqrt(ifo_κs) * ifo_src_a
+  [QuantumStateSpace(full chain): 5.6 s]
+
+======== 3. Optical response against Eqs. (14), (44), (64) ========
+  max |r_SLHQS - r_Eq64|            = 2.11e-15
+  max |H_qp|                        = 5.60e-16 (Eq. 44: 0)
+  max rel |K_SLHQS - K_Eq14|/|K|    = 1.25e-01 (10 Hz - 5 kHz)
+  max rel ||K_SLHQS| - |K_Eq14||/|K| = 5.62e-03; phase difference at 5 kHz -7.15° (SRC pole, 2 atan(Ω/γS) = 7.15°)
+  max rel |K_SLHQS - K_two-pole|/|K| = 7.93e-10
+  implied arm power from Ωsql: LLO 205 kW, LHO 154 kW (Table I: 200, 190 kW)
+  Γ(40 Hz): ζ=0 1.461, ζ=-13° 1.736, ζ=+13° 1.140
+  ZSIGN = -1
+  ζ=  0.0°: max rel |Γ - Eq46(ζ)|/Γ = 1.12e-02, |Γ - Eq46(-ζ)|/Γ = 1.12e-02 (K two-pole: 6.41e-14);  max |θ - Eq47(ζ)| = 1.28e-14 rad, |θ - Eq47(-ζ)| = 1.28e-14 rad (Eq.36 form vs Eq47(ζ): 1.27e-14)
+  ζ=-13.0°: max rel |Γ - Eq46(ζ)|/Γ = 5.89e-01, |Γ - Eq46(-ζ)|/Γ = 1.10e-02 (K two-pole: 6.28e-14);  max |θ - Eq47(ζ)| = 1.02e-14 rad, |θ - Eq47(-ζ)| = 4.54e-01 rad (Eq.36 form vs Eq47(ζ): 9.99e-15)
+
+======== 4. SRC detuning: sign and Eq. (67) ========
+  LLO: θ(200 Hz)-θ(3 kHz): dsign=+1 -6.79°, dsign=-1 6.79°, Eq.67 δA-term -6.70°
+  LHO: θ(200 Hz)-θ(3 kHz): dsign=+1 -8.33°, dsign=-1 8.33°, Eq.67 δA-term -8.25°
+  chosen dsign = +1 (Δs = +36486 rad/s); max |θ_SLHQS - Eq.67| = 0.11° over 10 Hz-5 kHz
+
+======== 5. Full model per site ========
+  [site model LLO ζ=-13.0: 0.4 s]
+  LLO ζ=-13.0°: ηI=0.958 ηO=0.720, ΥI=0.0141 (ψR=π), Γ(30 Hz)=1.933, Γ(3 kHz)=1.0000
+     max |Nref_io - (ηO Γ + 1 - ηO)| = 9.09e-13
+     1-η single-mode: 0.312 (100 Hz) 0.317 (3 kHz); two-mode: 0.317 / 0.398; Eq.84: 0.314 / 0.391
+     max Ξ: single-mode 7.40e-08, two-mode 1.17e-05
+  [site model LLO ζ=0.0: 0.0 s]
+  LLO ζ=  0.0°: ηI=0.958 ηO=0.720, ΥI=0.0141 (ψR=π), Γ(30 Hz)=2.558, Γ(3 kHz)=1.0000
+     max |Nref_io - (ηO Γ + 1 - ηO)| = 9.66e-13
+     1-η single-mode: 0.312 (100 Hz) 0.317 (3 kHz); two-mode: 0.316 / 0.398; Eq.84: 0.314 / 0.391
+     max Ξ: single-mode 7.40e-08, two-mode 1.14e-05
+  [site model LHO ζ=0.0: 0.1 s]
+  LHO ζ=  0.0°: ηI=0.917 ηO=0.720, ΥI=0.0517 (ψR=π), Γ(30 Hz)=2.066, Γ(3 kHz)=1.0000
+     max |Nref_io - (ηO Γ + 1 - ηO)| = 2.98e-13
+     1-η single-mode: 0.342 (100 Hz) 0.347 (3 kHz); two-mode: 0.355 / 0.572; Eq.84: 0.353 / 0.567
+     max Ξ: single-mode 1.20e-07, two-mode 2.13e-04
+
+======== 6. Full SLHQS chain against the decomposition N = |m R(φ) S(r)|² + losses ========
+  LLO: max rel |N_chain - N_m| = 1.20e-05;  max |Q_chain - (ηS+1-η)| = 0.000 dB
+  LHO: max rel |N_chain - N_m| = 8.31e-06;  max |Q_chain - (ηS+1-η)| = 0.000 dB
+
+======== 7. Figure 3: Q_k, loss and squeezing angle ========
+  saved fig3_Qk_loss_angle.png
+  LLO ζ=-13.0°: θ(30 Hz)=49.0°, min θ=-5.9° at 212 Hz; loss 31.7% (100 Hz) -> 39.8% (3 kHz)
+  LLO ζ=  0.0°: θ(30 Hz)=42.0°, min θ=-5.8° at 215 Hz; loss 31.6% (100 Hz) -> 39.8% (3 kHz)
+  LHO ζ=  0.0°: θ(40 Hz)=16.0°, min θ=-8.7° at 181 Hz; loss 35.5% (100 Hz) -> 57.2% (3 kHz)
+
+======== 8. Figure 2: displacement noise (quantum part only) ========
+  LLO: shot noise SLHQS 1.816e-20 (30 Hz), 1.261e-19 (2980 Hz); ratio to ideal formula sqrt(ħLa(γ²+Ω²)/(4γkPA ηO)) at 10/30/300/2980 Hz: 0.621/0.980/1.019/1.015
+  LLO φ=-3.9° at 2980 Hz: model 8.81e-20 m/√Hz (paper data read off ≈ 8.8e-20); ratio to shot 0.699
+  LHO: shot noise SLHQS 1.944e-20 (30 Hz), 1.510e-19 (2980 Hz); ratio to ideal formula sqrt(ħLa(γ²+Ω²)/(4γkPA ηO)) at 10/30/300/2980 Hz: 0.587/0.954/0.998/1.009
+  saved fig2_displacement_noise.png
+
+======== 9. Figure 4: two-photon matrix H_R of the interferometer ========
+  saved fig4_HR_twophoton.png
+
+======== 10. Breadboard DRFPMI against the SLHQS coupled-cavity reduction ========
+  Eq. 60-61 from mirrors: γA/2π = 452.9 Hz, γS/2π = 77390 Hz
+  [build_network(DRFPMI) θ_SRC = 0: 3.2 s]
+  θ_SRC = 0 (Breadboard default): r_AS(0, 10, 100 Hz) = ComplexF64[1.0 + 0.0im, -0.68 - 0.733im, -0.996 - 0.087im]
+  undetuned: overall sign -1, Δs = +1·δS(Eq.63); max |ΔH| ≤5 kHz: 9.57e-03; at 10 kHz 1.21e-04; at 30 kHz 6.10e-02
+  ΔLs detuned: overall sign -1, Δs = +1·δS(Eq.63); max |ΔH| ≤5 kHz: 1.11e-02; at 10 kHz 1.10e-02; at 30 kHz 6.10e-02
+  saved breadboard_vs_slhqs.png
+  [render(FDS): 5.3 s]
+
+======== 11. The same interferometer with the free mass in SI units ========
+  cond(A) = 2.3e+56; max rel |K_SI - K_two-pole| = 5.34e+00 (scaled coordinates: 7.93e-10)
+
+done
+EXIT 0

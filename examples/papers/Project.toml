@@ -1,0 +1,15 @@
+[deps]
+Breadboard = "b9ed057f-2273-448c-87ca-4fe428e38443"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+ControlSystemsBase = "aaaaaaaa-a6ca-5380-bf3e-84a91bcd477e"
+DelimitedFiles = "8bb1440f-4735-579b-a4ab-409b98df4dab"
+OrdinaryDiffEqTsit5 = "b1df2697-797e-41e3-8120-5422d3b24e4a"
+QuantumOptics = "6e0679c1-51ea-5a7c-ac74-d61b76210b0c"
+SLHQuantumSystems = "a0b4ee4f-8fee-4001-b7c2-b2f55611dd49"
+SecondQuantizedAlgebra = "f7aa4685-e143-4cb6-a7f3-073579757907"
+Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7"
+
+
+[sources]
+SLHQuantumSystems = {path = "../.."}
+Breadboard = {path = "../../../Breadboard"}

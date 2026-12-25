@@ -5,3 +5,4 @@ docs/Manifest.toml
 docs/src/generated/*
 .tmp/*
 examples/calibrated_strain_out/
+examples/papers/Manifest.toml

@@ -1,0 +1,134 @@
+
+====================================================================================================
+1. Lossless network with π phase shifts (supplement Eqs. 10-13)
+====================================================================================================
+built in 29.6 s (with symbolic phases φ, the loop-closing feedbackreduce P1_out => BB_in2 did not finish in 4 min)
+inputs  ["W0_in", "W1_in"]   (W0_in = In0, W1_in = In1: vacuum inputs of the drives)
+outputs ["BA_out2", "BB_out2"]   (BA_out2 = Out1, BB_out2 = Out0)
+S = ComplexF64[0.33333333333333326 + 0.0im 0.0 + 0.9428090415820632im; 0.0 + 0.9428090415820632im 0.33333333333333326 + 0.0im]
+L[1] = ((0.33333333333333326W0_αr - 0.9428090415820632W1_αi) + (0.33333333333333326W0_αi + 0.9428090415820632W1_αr)im) + (0.4714045207910317sqrt(2)*sqrt(TKC0_κ))im * TKC0_a - 0.33333333333333326sqrt(2)*sqrt(TKC1_κ) * TKC1_a
+L[2] = ((-0.9428090415820632W0_αi + 0.33333333333333326W1_αr) + (0.9428090415820632W0_αr + 0.33333333333333326W1_αi)im) - 0.33333333333333326sqrt(2)*sqrt(TKC0_κ) * TKC0_a + (0.4714045207910316sqrt(2)*sqrt(TKC1_κ))im * TKC1_a
+H = ((-0.23570226039551576W0_αr*sqrt(2)*sqrt(TKC0_κ) + 0.16666666666666666W1_αi*sqrt(2)*sqrt(TKC0_κ)) + (0.23570226039551576W0_αi*sqrt(2)*sqrt(TKC0_κ) + 0.16666666666666666W1_αr*sqrt(2)*sqrt(TKC0_κ))im) * TKC0_a + ((-0.23570226039551576W0_αr*sqrt(2)*sqrt(TKC0_κ) + 0.16666666666666666W1_αi*sqrt(2)*sqrt(TKC0_κ)) + (-0.23570226039551576W0_αi*sqrt(2)*sqrt(TKC0_κ) - 0.16666666666666666W1_αr*sqrt(2)*sqrt(TKC0_κ))im) * TKC0_a' + ((0.16666666666666663W0_αi*sqrt(2)*sqrt(TKC1_κ) - 0.23570226039551573W1_αr*sqrt(2)*sqrt(TKC1_κ)) + (0.16666666666666663W0_αr*sqrt(2)*sqrt(TKC1_κ) + 0.23570226039551573W1_αi*sqrt(2)*sqrt(TKC1_κ))im) * TKC1_a + ((0.16666666666666663W0_αi*sqrt(2)*sqrt(TKC1_κ) - 0.23570226039551573W1_αr*sqrt(2)*sqrt(TKC1_κ)) + (-0.16666666666666663W0_αr*sqrt(2)*sqrt(TKC1_κ) - 0.23570226039551573W1_αi*sqrt(2)*sqrt(TKC1_κ))im) * TKC1_a' + 0.9428090415820632sqrt(TKC0_κ)*sqrt(TKC1_κ) * TKC0_a * TKC1_a' + TKC0_Δ * TKC0_a' * TKC0_a + 0.9428090415820632sqrt(TKC0_κ)*sqrt(TKC1_κ) * TKC0_a' * TKC1_a + TKC1_Δ * TKC1_a' * TKC1_a + (1//2)*TKC0_χ * TKC0_a' * TKC0_a' * TKC0_a * TKC0_a + (1//2)*TKC1_χ * TKC1_a' * TKC1_a' * TKC1_a * TKC1_a
+
+Mean-field equations (z_k = u[k] + i v[k] = ⟨TKC_k a⟩):
+dz0/dt = TKC0_Δ*v[1] - 0.33333333333333326TKC0_κ*u[1] - 0.47140452079103157W0_αi*sqrt(2)*sqrt(TKC0_κ) - 0.3333333333333333W1_αr*sqrt(2)*sqrt(TKC0_κ) + 0.9428090415820634sqrt(TKC0_κ)*sqrt(TKC1_κ)*v[2] - (-TKC0_χ*(u[1]^2) - TKC0_χ*(v[1]^2))*v[1] + (-TKC0_Δ*u[1] - 0.33333333333333326TKC0_κ*v[1] + 0.47140452079103157W0_αr*sqrt(2)*sqrt(TKC0_κ) - 0.3333333333333333W1_αi*sqrt(2)*sqrt(TKC0_κ) - 0.9428090415820634sqrt(TKC0_κ)*sqrt(TKC1_κ)*u[2] + (-TKC0_χ*(u[1]^2) - TKC0_χ*(v[1]^2))*u[1])*im
+dz1/dt = TKC1_Δ*v[2] - 0.3333333333333332TKC1_κ*u[2] - 0.33333333333333326W0_αr*sqrt(2)*sqrt(TKC1_κ) - 0.47140452079103146W1_αi*sqrt(2)*sqrt(TKC1_κ) + 0.9428090415820632sqrt(TKC0_κ)*sqrt(TKC1_κ)*v[1] - (-TKC1_χ*(u[2]^2) - TKC1_χ*(v[2]^2))*v[2] + (-TKC1_Δ*u[2] - 0.3333333333333332TKC1_κ*v[2] - 0.33333333333333326W0_αi*sqrt(2)*sqrt(TKC1_κ) + 0.47140452079103146W1_αr*sqrt(2)*sqrt(TKC1_κ) - 0.9428090415820632sqrt(TKC0_κ)*sqrt(TKC1_κ)*u[1] + (-TKC1_χ*(u[2]^2) - TKC1_χ*(v[2]^2))*u[2])*im
+Paper Eq. (13): dz0/dt = -(iΔ0 + κ/3) z0 - iχ0 z0* z0² - 2i(√2κ/3) z1 + (√(2κ)/3)(√2 i α0 + α1).
+Here (TKC field decay κ, L = -i√(2κ)a): the same, except the α1 term enters as -α1. This
+network's S (row Out0 = [2√2i/3, 1/3], the paper's S_N) fixes the α1 coefficient of L to +1/3·(S)
+for a drive W1 fed by a series product; the paper's L_N prints -1/3, so Eqs. (12)-(13) disagree
+with their own S_N on the sign of α1.
+
+====================================================================================================
+2. Paper network: phase 2.65 rad, 0.4 dB loss after each TKC (supplement Fig. 7, Eq. 14)
+====================================================================================================
+inputs  ["L0_in2", "L1_in2", "W0_in", "W1_in"]
+outputs ["BA_out2", "BB_out2", "L0_out2", "L1_out2"]
+S = 
+4×4 Matrix{ComplexF64}:
+ -0.1534-0.0465im  -0.0212-0.1061im  0.3577-0.0716im  0.1566+0.8972im
+ -0.0212-0.1061im  -0.1534-0.0465im  0.1566+0.8972im  0.3577-0.0716im
+  0.9798-0.0204im  -0.0093-0.0466im  0.1571-0.0314im  0.0688+0.0835im
+ -0.0093-0.0466im   0.9798-0.0204im  0.0688+0.0835im  0.1571-0.0314im
+L[1] = ((0.07155522566323028W0_αi + 0.35768644787331544W0_αr - 0.8972348870959517W1_αi + 0.1566118397392675W1_αr) + (0.35768644787331544W0_αi - 0.07155522566323028W0_αr + 0.1566118397392675W1_αi + 0.8972348870959517W1_αr)im) + (0.10119437059160769sqrt(2)*sqrt(TKC0_κ) + (0.5058450256594998sqrt(2)*sqrt(TKC0_κ))im) * TKC0_a + (-0.2688817459653876sqrt(2)*sqrt(TKC1_κ) + (0.2214825877874738sqrt(2)*sqrt(TKC1_κ))im) * TKC1_a
+L[2] = ((-0.8972348870959517W0_αi + 0.1566118397392675W0_αr + 0.07155522566323032W1_αi + 0.35768644787331544W1_αr) + (0.1566118397392675W0_αi + 0.8972348870959517W0_αr + 0.35768644787331544W1_αi - 0.07155522566323032W1_αr)im) + (-0.26888174596538755sqrt(2)*sqrt(TKC0_κ) + (0.22148258778747373sqrt(2)*sqrt(TKC0_κ))im) * TKC0_a + (0.10119437059160767sqrt(2)*sqrt(TKC1_κ) + (0.5058450256594997sqrt(2)*sqrt(TKC1_κ))im) * TKC1_a
+L[3] = ((0.03143192220746717W0_αi + 0.1571202172868916W0_αr - 0.08351719638931096W1_αi + 0.06879457255324575W1_αr) + (0.1571202172868916W0_αi - 0.03143192220746717W0_αr + 0.06879457255324575W1_αi + 0.08351719638931096W1_αr)im) + (0.04445145067725613sqrt(2)*sqrt(TKC0_κ) + (0.22220154221012972sqrt(2)*sqrt(TKC0_κ))im) * TKC0_a + (-0.11811115182514086sqrt(2)*sqrt(TKC1_κ) + (0.09729021752246005sqrt(2)*sqrt(TKC1_κ))im) * TKC1_a
+L[4] = ((-0.08351719638931097W0_αi + 0.06879457255324575W0_αr + 0.031431922207467156W1_αi + 0.15712021728689163W1_αr) + (0.06879457255324575W0_αi + 0.08351719638931097W0_αr + 0.15712021728689163W1_αi - 0.031431922207467156W1_αr)im) + (-0.11811115182514084sqrt(2)*sqrt(TKC0_κ) + (0.09729021752246003sqrt(2)*sqrt(TKC0_κ))im) * TKC0_a + (0.044451450677256116sqrt(2)*sqrt(TKC1_κ) + (0.22220154221012972sqrt(2)*sqrt(TKC1_κ))im) * TKC1_a
+H = -3.469446951953614e-18W0_αi*W1_αi + 4.336808689942018e-17W0_αi*W1_αr - 4.336808689942018e-17W0_αr*W1_αi - 3.469446951953614e-18W0_αr*W1_αr + ((0.07830591986963376W0_αi*sqrt(2)*sqrt(TKC0_κ) - 0.2584893376385715W0_αr*sqrt(2)*sqrt(TKC0_κ) + 0.17884322393665775W1_αi*sqrt(2)*sqrt(TKC0_κ) - 0.0357776128316151W1_αr*sqrt(2)*sqrt(TKC0_κ)) + (0.2584893376385715W0_αi*sqrt(2)*sqrt(TKC0_κ) + 0.07830591986963376W0_αr*sqrt(2)*sqrt(TKC0_κ) + 0.0357776128316151W1_αi*sqrt(2)*sqrt(TKC0_κ) + 0.17884322393665775W1_αr*sqrt(2)*sqrt(TKC0_κ))im) * TKC0_a + ((0.07830591986963376W0_αi*sqrt(2)*sqrt(TKC0_κ) - 0.2584893376385715W0_αr*sqrt(2)*sqrt(TKC0_κ) + 0.17884322393665775W1_αi*sqrt(2)*sqrt(TKC0_κ) - 0.0357776128316151W1_αr*sqrt(2)*sqrt(TKC0_κ)) + (-0.2584893376385715W0_αi*sqrt(2)*sqrt(TKC0_κ) - 0.07830591986963376W0_αr*sqrt(2)*sqrt(TKC0_κ) - 0.0357776128316151W1_αi*sqrt(2)*sqrt(TKC0_κ) - 0.17884322393665775W1_αr*sqrt(2)*sqrt(TKC0_κ))im) * TKC0_a' + ((0.1788432239366577W0_αi*sqrt(2)*sqrt(TKC1_κ) - 0.03577761283161511W0_αr*sqrt(2)*sqrt(TKC1_κ) + 0.07830591986963377W1_αi*sqrt(2)*sqrt(TKC1_κ) - 0.25848933763857157W1_αr*sqrt(2)*sqrt(TKC1_κ)) + (0.03577761283161511W0_αi*sqrt(2)*sqrt(TKC1_κ) + 0.1788432239366577W0_αr*sqrt(2)*sqrt(TKC1_κ) + 0.25848933763857157W1_αi*sqrt(2)*sqrt(TKC1_κ) + 0.07830591986963377W1_αr*sqrt(2)*sqrt(TKC1_κ))im) * TKC1_a + ((0.1788432239366577W0_αi*sqrt(2)*sqrt(TKC1_κ) - 0.03577761283161511W0_αr*sqrt(2)*sqrt(TKC1_κ) + 0.07830591986963377W1_αi*sqrt(2)*sqrt(TKC1_κ) - 0.25848933763857157W1_αr*sqrt(2)*sqrt(TKC1_κ)) + (-0.03577761283161511W0_αi*sqrt(2)*sqrt(TKC1_κ) - 0.1788432239366577W0_αr*sqrt(2)*sqrt(TKC1_κ) - 0.25848933763857157W1_αi*sqrt(2)*sqrt(TKC1_κ) - 0.07830591986963377W1_αr*sqrt(2)*sqrt(TKC1_κ))im) * TKC1_a' + (1.0116900513189995sqrt(TKC0_κ)*sqrt(TKC1_κ) + (-1.1102230246251565e-16sqrt(TKC0_κ)*sqrt(TKC1_κ))im) * TKC0_a * TKC1_a' + (TKC0_Δ + 0.4429651755749475TKC0_κ) * TKC0_a' * TKC0_a + (1.0116900513189995sqrt(TKC0_κ)*sqrt(TKC1_κ) + (5.551115123125783e-17sqrt(TKC0_κ)*sqrt(TKC1_κ))im) * TKC0_a' * TKC1_a + (TKC1_Δ + 0.4429651755749474TKC1_κ) * TKC1_a' * TKC1_a + (1//2)*TKC0_χ * TKC0_a' * TKC0_a' * TKC0_a * TKC0_a + (1//2)*TKC1_χ * TKC1_a' * TKC1_a' * TKC1_a * TKC1_a
+
+Mean-field coefficients vs supplement Eq. (14) (paper's α1 = -α1 here; see README):
+  term         this model               Eq. (14)                 |diff|     |diff| with α1 → -α1
+  Out0: z0     -0.28893 + 0.238im       -0.28617 + 0.23684im     0.003      0.003
+  Out0: z1     0.10874 + 0.54357im      0.10973 + 0.54199im      0.0019     0.0019
+  Out0: α0     0.15661 + 0.89723im      0.15585 + 0.89542im      0.002      0.002
+  Out0: α1     0.35769 - 0.07156im      -0.35665 + 0.07221im     0.73       0.0012
+  Out1: z0     0.10874 + 0.54357im      0.10973 + 0.54199im      0.0019     0.0019
+  Out1: z1     -0.28893 + 0.238im       -0.28617 + 0.23684im     0.003      0.003
+  Out1: α0     0.35769 - 0.07156im      -0.35665 - 0.07221im     0.71       0.71
+  Out1: α1     0.15661 + 0.89723im      0.15585 - 0.89542im      1.8        0.31
+  dz0: z0      -0.26687 - 0.94575im     -0.26984 - 0.9445im      0.0032     0.0032
+  dz0: z0*z0²  0.0 + 0.2566im           0.0 + 0.2566im           2.2e-16    2.2e-16
+  dz0: z1      -0.11685 - 0.5841im      -0.11791 - 0.58241im     0.002      0.002
+  dz0: α0      -0.16829 + 0.55553im     -0.16747 + 0.55748im     0.0021     0.0021
+  dz0: α1      -0.38436 + 0.07689im     0.38325 - 0.07759im      0.78       0.0013
+  dz1: z0      -0.11685 - 0.5841im      -0.11791 - 0.58241im     0.002      0.002
+  dz1: z1      -0.26687 - 0.94575im     -0.26984 - 0.9445im      0.0032     0.0032
+  dz1: α0      -0.38436 + 0.07689im     0.38325 + 0.07759im      0.77       0.77
+  dz1: α1      -0.16829 + 0.55553im     0.16747 - 0.55748im      1.2        0.0021
+
+====================================================================================================
+3. Fig. 2: linear response (p ≪ 1), SLHQS state space and Breadboard with delays
+====================================================================================================
+SLHQS: 201 network builds + QuantumStateSpace, 8.8 s
+Linear network at 6.39 GHz, quadrature basis: states [:TKC0_x, :TKC0_p, :TKC1_x, :TKC1_p]
+inputs ["BA_in1_x", "BA_in1_p", "BB_in1_x", "BB_in1_p", "L0_in2_x", "L0_in2_p", "L1_in2_x", "L1_in2_p"]
+outputs ["BA_out2_x", "BA_out2_p", "BB_out2_x", "BB_out2_p", "L0_out2_x", "L0_out2_p", "L1_out2_x", "L1_out2_p"]
+A [rad/ns] =
+4×4 Matrix{ComplexF64}:
+ -0.0436+0.0im   0.1548+0.0im  -0.0191+0.0im   0.0953-0.0im
+ -0.1548+0.0im  -0.0436+0.0im  -0.0953+0.0im  -0.0191+0.0im
+ -0.0191+0.0im   0.0953-0.0im  -0.0436+0.0im   0.1548+0.0im
+ -0.0953+0.0im  -0.0191+0.0im  -0.1548+0.0im  -0.0436+0.0im
+eigenvalues of A [rad/ns]: ComplexF64[-0.0626 + 0.2502im, -0.0626 - 0.2502im, -0.0245 + 0.0595im, -0.0245 - 0.0595im]
+zero-delay, fixed φ: |Out0/In1| peaks at ω/2π = -0.0430 GHz (s = +iω), +0.0090 GHz (s = -iω); co-resonant TKCs are at +0.0180 GHz
+Breadboard: 3 builds + freqresp in 3.7 s
+max | |T_SLHQS| - |T_Breadboard| |  (amplitude): Out0 on 4.31e-05, Out1 on 1.31e-04, Out0 off 4.36e-04, Out1 off 1.08e-03 (12.8 GHz FSR cavities)
+                                     with 2 THz FSR cavities: Out0 on 1.77e-09, Out1 on 5.36e-09
+phase: max |arg T_SLHQS + arg T_Breadboard + const| (conjugate convention), Out0 on: 8.70e-09 rad
+Out1 minima without TKCs [GHz]: [6.322]
+single TKC, Δ = +1: |a/a_in| peaks at ω = -1.00 (transfer_function evaluates s = iω)
+
+====================================================================================================
+4. Bistability and latch (Figs. 3, 4): mean-field integration
+====================================================================================================
+  α1 = +√p1   hold after set (Out0, Out1) = (0.936, 0.936), hold after reset = (0.936, 0.936)
+  α1 = -√p1   hold after set (Out0, Out1) = (0.452, 2.498), hold after reset = (2.498, 0.452)
+  α1 = +i√p1  hold after set (Out0, Out1) = (0.808, 2.297), hold after reset = (0.808, 2.297)
+  α1 = -i√p1  hold after set (Out0, Out1) = (2.297, 0.808), hold after reset = (2.297, 0.808)
+24 sweeps in 10.2 s
+Bistable ranges of In0 at fixed In1 (Pc):
+  In1 = 0.25: In0 ∈ [NaN, NaN]
+  In1 = 0.50: In0 ∈ [0.49, 0.51]
+  In1 = 0.75: In0 ∈ [0.64, 0.97]
+  In1 = 1.00: In0 ∈ [0.75, 1.63]
+  In1 = 1.25: In0 ∈ [0.85, 2.36]
+  In1 = 1.50: In0 ∈ [0.94, 3.06]
+  In1 = 1.75: In0 ∈ [NaN, NaN]
+  In1 = 2.00: In0 ∈ [NaN, NaN]
+  In1 = 2.25: In0 ∈ [NaN, NaN]
+  In1 = 2.50: In0 ∈ [NaN, NaN]
+  In1 = 2.75: In0 ∈ [NaN, NaN]
+  In1 = 3.00: In0 ∈ [NaN, NaN]
+Fig. 3d: at In1 = 1.6 the bistable range of In0 is 1.00-2.80 Pc (hold point In0 = 1.6)
+Latch: mean (Out0, Out1) over the last 40% of each segment, and peak-to-peak ripple of Out1:
+  S  0.00-0.50 ms: (1.309, 3.271)  ripple 2.29
+  H  0.50-1.00 ms: (0.460, 2.570)  ripple 0.14
+  R  1.00-1.10 ms: (3.271, 1.303)  ripple 0.28
+  H  1.10-1.20 ms: (2.551, 0.468)  ripple 0.07
+  R  1.20-1.30 ms: (3.296, 1.300)  ripple 0.27
+  H  1.30-1.50 ms: (2.567, 0.461)  ripple 0.02
+  S  1.50-2.00 ms: (1.310, 3.281)  ripple 2.29
+  H  2.00-2.50 ms: (0.460, 2.570)  ripple 0.14
+
+====================================================================================================
+5. Astable oscillation (Fig. 5c, supplement Fig. 8c), In0 driven alone
+====================================================================================================
+SLH mean-field scan, 71 powers: 7.8 s
+oscillation onset (zero delay): 1.1 dB, fundamental 16.5 MHz at onset, 19.0 MHz at 5 dB (paper Fig. 5c: 1.2 dB, 17 MHz)
+SLH mean field vs hand-written network equations (τ = 0), 2.58 dB, t ≤ 400: max |ΔP0| = 4.71e-08, max |ΔP1| = 2.94e-08 (Pc)
+steady Out0 at 0 dB: SLH 0.521032, delay equations τ = 0.05 0.521032
+Fig. 8c: Out0 power range after 0.1 μs: 0.36-2.09 Pc; TKC0 incident 0.26-1.97 Pc
+delay equations step check at 2.58 dB: fundamental 14.00 MHz (h = τ/40), 14.00 MHz (h = τ/80)
+delay equations, τ = 0.424 units (2.60 ns), 71 powers: 15.4 s
+oscillation onset with delay: 0.4 dB, fundamental 13.2 MHz at onset, 14.0 MHz at 2.58 dB (data Fig. 5a: ≈ -1 dB, ≈ 10 MHz)
+
+====================================================================================================
+6. Supplement Fig. 10: poles of the linearised network (SLHQS state space of the linearised SLH)
+====================================================================================================
+linearised network: QuantumStateSpace in 0.6 s; states [:TKC0_x, :TKC0_p, :TKC1_x, :TKC1_p]
+parameters: Num[TKC0_L, TKC0_ai, TKC0_ar, TKC0_Δ, TKC0_κ, TKC0_χ, TKC1_L, TKC1_ai, TKC1_ar, TKC1_Δ, TKC1_κ, TKC1_χ]
+max |eig(A_SLHQS) - eig(Jacobian of mean field)| over 29 powers: 7.71e-08 (normalised units)
+Hopf crossing, no delay: 1.19 dB at ±16.7 MHz (paper: 1.2 dB, 17 MHz)
+Hopf crossing, paper's delay approximation (τ = 2.60 ns): -1.85 dB at ±10.4 MHz (paper: -1.6 dB, 11 MHz)
+
+done
